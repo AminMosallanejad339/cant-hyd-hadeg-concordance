@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Benchmarking CANT-HYD and HADEG on Petroleum-Associated Genomes: A Controlled Concordance Study"
+type: software
+authors:
+  - family-names: Mosallanejad
+    given-names: Amin
+date-released: 2026-12-04
+license: MIT
+version: 0.1.0
+abstract: "Proposal and pilot workflow for measuring agreement between the CANT-HYD and HADEG hydrocarbon-degradation databases on the same proteomes."

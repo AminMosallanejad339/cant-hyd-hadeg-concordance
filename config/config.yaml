@@ -1,0 +1,6 @@
+# Pilot configuration (edit before running)
+samples: []            # e.g. [GCA_000000001, GCA_000000002]; list of 100 pilot genomes
+cant_hyd_hmm_file: "data/CANT-HYD.hmm"   # concatenated and pressed HMM file from the CANT-HYD release
+proteinortho:
+  identity: [25, 50, 75]
+  connectivity: 0.3

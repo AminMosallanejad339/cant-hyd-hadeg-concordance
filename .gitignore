@@ -1,0 +1,7 @@
+data/genomes/
+data/*.hmm
+results/proteomes/
+.snakemake/
+*.domtbl
+__pycache__/
+.DS_Store

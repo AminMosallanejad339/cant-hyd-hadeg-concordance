@@ -1,0 +1,36 @@
+# Stub workflow: proteome prediction and the CANT-HYD native arm.
+# Status: untested skeleton. The HADEG native arm and the harmonized arm are still to be added.
+# Input: genome FASTA files in data/genomes/<sample>.fna (not tracked in git).
+
+configfile: "config/config.yaml"
+
+SAMPLES = config["samples"]
+
+rule all:
+    input:
+        expand("results/cant_hyd/{sample}.domtbl", sample=SAMPLES)
+
+rule prodigal:
+    input:
+        "data/genomes/{sample}.fna"
+    output:
+        "results/proteomes/{sample}.faa"
+    conda:
+        "../envs/annotation.yaml"
+    shell:
+        "prodigal -i {input} -a {output} -p meta -o /dev/null -q"
+
+rule cant_hyd_native:
+    input:
+        faa="results/proteomes/{sample}.faa",
+        hmms=config["cant_hyd_hmm_file"]
+    output:
+        "results/cant_hyd/{sample}.domtbl"
+    conda:
+        "../envs/annotation.yaml"
+    shell:
+        "hmmsearch --cut_tc --domtblout {output} {input.hmms} {input.faa} > /dev/null"
+
+# TODO: HADEG native arm (KofamKOALA + Proteinortho at identity 25, 50, 75)
+# TODO: harmonized arm (HMMs built from HADEG families; DIAMOND on CANT-HYD seeds if available)
+# TODO: call table and concordance metrics

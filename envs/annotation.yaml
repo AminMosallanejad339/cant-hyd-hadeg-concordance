@@ -1,0 +1,10 @@
+name: concordance-annotation
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - prodigal
+  - hmmer
+  - diamond
+  - proteinortho
