@@ -5,3 +5,14 @@ results/proteomes/
 *.domtbl
 __pycache__/
 .DS_Store
+
+# ---- added 2026-12-05 ----
+data/*
+!data/README.md
+!data/accessions.tsv
+!data/crosswalk.tsv
+results/*
+!results/.gitkeep
+/*.txt
+__MACOSX/
+*.log
